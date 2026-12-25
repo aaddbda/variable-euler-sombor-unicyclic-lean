@@ -11,6 +11,7 @@ authors:
     orcid: "https://orcid.org/0009-0005-2875-719X"
     affiliation: "East China University of Science and Technology, Shanghai, China"
 repository-code: "https://github.com/aaddbda/variable-euler-sombor-unicyclic-lean"
+doi: 10.5281/zenodo.25626233
 keywords:
   - chemical graph theory
   - variable Euler-Sombor index

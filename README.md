@@ -5,7 +5,7 @@
 - **ORCID**: https://orcid.org/0009-0005-2875-719X
 - **Date**: December 25, 2026
 - **License**: Apache-2.0
-- **DOI**: `10.5281/zenodo.PENDING`
+- **DOI**: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626233.svg)](https://doi.org/10.5281/zenodo.25626233) (`10.5281/zenodo.25626233`)
 
 ## Overview
 

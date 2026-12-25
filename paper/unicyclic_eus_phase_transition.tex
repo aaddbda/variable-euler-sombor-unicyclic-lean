@@ -79,17 +79,22 @@ $\Delta(G) \le 4$, and \emph{unicyclic} if it is connected and $|E| = n$. Let
 $\mathcal{U}_{n,g}$ denote the class of all chemical unicyclic graphs on $n$
 vertices whose unique cycle has length (girth) $g \ge 3$.
 
-For any $\lambda > -2$, define the edge weight
+For any $\lambda \ge -2$, define the edge weight
 \[
   w_\lambda(a, b) := \sqrt{a^2 + b^2 + \lambda ab}
 \]
-and the \emph{variable Euler--Sombor index}
+and the \emph{variable Euler--Sombor index}~\cite{GutmanEtAl2025}
 \[
   \mathrm{EUS}_\lambda(G) := \sum_{uv \in E(G)} w_\lambda(d_u, d_v).
 \]
+Since $a^2 + b^2 + \lambda ab = (a - b)^2 + (2 + \lambda) ab$, the weight is
+well-defined for all $\lambda \ge -2$; in what follows we focus on $\lambda > -2$
+so that every edge weight is strictly positive (with $\lambda \in (-2, 2)$ in
+the tree comparison~\cite{KeVarEUSTree2026}).
 This one-parameter family unifies several central degree-based topological
 descriptors: $\lambda = 0$ recovers the Sombor index, $\lambda = 1$ yields the
-classical Euler--Sombor index~\cite{KhanraDas2025}, $\lambda = 2$ gives the
+classical Euler--Sombor index introduced by Gutman~\cite{Gutman2024} and
+Tang, Li, and Deng~\cite{TangLiDeng2024}, $\lambda = 2$ gives the
 edge-degree-sum index, and the singular limit $\lambda \to -2^+$ approaches the
 Albertson irregularity index $\sum_{uv \in E} |d_u - d_v|$.
 
@@ -97,10 +102,9 @@ Recent literature has extensively studied the classical case $\lambda = 1$ for
 trees, unicyclic, and bicyclic graphs: Khanra and Das~\cite{KhanraDas2025}
 established foundational bounds, Ren, Cao, Wang, and
 Zhou~\cite{RenCaoWangZhou2025} treated trees, Su and Tang~\cite{SuTang2025}
-characterized extremal unicyclic and bicyclic graphs,
-Kizilirmak~\cite{Kizilirmak2025} treated fixed-diameter unicyclic graphs, and
-Rather and Ali~\cite{RatherAli2026} posed Open Problem~26 on the variable
-extension. In our earlier tree study~\cite{KeVarEUSTree2026}, we showed that
+characterized extremal unicyclic and bicyclic graphs, and
+Kizilirmak~\cite{Kizilirmak2025} treated fixed-diameter unicyclic graphs.
+In our earlier tree study~\cite{KeVarEUSTree2026}, we showed that
 chemical trees ($\Delta \le 4$) undergo a single maximizer phase transition at
 $\lambda_c = (-459 + 24\sqrt{14})/188 \approx -1.96383$, only $0.036$ above the
 boundary $-2$.
@@ -373,10 +377,29 @@ was independently verified at $60$-digit \texttt{mpmath} precision.
 
 \begin{thebibliography}{9}
 
+\bibitem{Gutman2024}
+I.~Gutman,
+\emph{Relating Sombor and Euler indices},
+Vojnotehni\v{c}ki glasnik / Military Technical Courier \textbf{72}(1) (2024), 1--12.
+\url{https://doi.org/10.5937/vojtehg72-48818}
+
+\bibitem{TangLiDeng2024}
+Z.-K.~Tang, Y.~Li, and H.-Y.~Deng,
+\emph{The Euler Sombor index of a graph},
+Int.\ J.\ Quantum Chem.\ \textbf{124} (2024), e27387.
+\url{https://doi.org/10.1002/qua.27387}
+
+\bibitem{GutmanEtAl2025}
+I.~Gutman, I.~Red\v{z}epovi\'c, G.~\"O.~K\i z\i l\i rmak, and V.~R.~Kulli,
+\emph{Euler--Sombor index and its congeners},
+Open J.\ Math.\ Sci.\ \textbf{9} (2025), 141--148.
+\url{https://doi.org/10.30538/oms2025.0249}
+
 \bibitem{KhanraDas2025}
 B.~Khanra and S.~Das,
-\emph{Euler--Sombor index of trees, unicyclic and chemical graphs},
-MATCH Commun.\ Math.\ Comput.\ Chem.\ \textbf{94} (2025), 525--548.
+\emph{Euler Sombor index of trees, unicyclic and chemical graphs},
+MATCH Commun.\ Math.\ Comput.\ Chem.\ \textbf{94}(2) (2025), 525--548.
+\url{https://doi.org/10.46793/match.94-2.525K}
 
 \bibitem{RenCaoWangZhou2025}
 X.~Ren, G.~Cao, F.~Wang, and M.~Zhou,
@@ -387,16 +410,12 @@ MATCH Commun.\ Math.\ Comput.\ Chem.\ \textbf{94} (2025), 739--760.
 Z.~Su and Z.~Tang,
 \emph{Extremal unicyclic and bicyclic graphs of the Euler Sombor index},
 AIMS Mathematics \textbf{10}(3) (2025), 6338--6354.
+\url{https://doi.org/10.3934/math.2025289}
 
 \bibitem{Kizilirmak2025}
 G.~O.~Kizilirmak,
 \emph{Extremal Euler Sombor index of unicyclic graphs with fixed diameter},
 MATCH Commun.\ Math.\ Comput.\ Chem.\ \textbf{94}(3) (2025), 725--738.
-
-\bibitem{RatherAli2026}
-B.~A.~Rather and A.~Ali,
-\emph{Open Problem~26: Extremality of the variable Euler--Sombor index},
-MATCH Commun.\ Math.\ Comput.\ Chem.\ \textbf{97} (2026), to appear.
 
 \bibitem{KeVarEUSTree2026}
 W.~Ke,

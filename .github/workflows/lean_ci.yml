@@ -1,0 +1,48 @@
+name: Lean 4 Build & Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install mpmath
+        run: pip install mpmath
+      - name: Compile C++17 DP (no std::fabsl)
+        run: |
+          ! grep -rn "std::fabsl" scripts/unicyclic_eus_dp.cpp
+          g++ -std=c++17 -O3 -pthread -Wall -Wextra scripts/unicyclic_eus_dp.cpp -o /tmp/unicyclic_eus_dp
+      - name: Verify DP receipts at 60-digit mpmath precision
+        run: python scripts/unicyclic_eus_verify.py receipts/unicyclic_eus_dp_results.json
+      - name: Verify checksums
+        run: sha256sum -c SHA256SUMS.txt
+
+  lean-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: ""
+      - name: Verify axioms and hygiene
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake env lean verify_axioms.lean
+          ! grep -rnE '\b(sorry|admit|native_decide|unsafe|implemented_by)\b|^axiom ' UnicyclicEUSFlip.lean
+          test "$(awk 'length($0) > 100' UnicyclicEUSFlip.lean | wc -l)" -eq 0

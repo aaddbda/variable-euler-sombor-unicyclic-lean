@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or dataset, please cite it as below."
+title: "Variable Euler-Sombor Phase Transitions on Chemical Unicyclic Graphs (Lean 4)"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: Apache-2.0
+authors:
+  - family-names: "Ke"
+    given-names: "Wangchaohong"
+    email: "kewangchaohong@gmail.com"
+    orcid: "https://orcid.org/0009-0005-2875-719X"
+    affiliation: "East China University of Science and Technology, Shanghai, China"
+repository-code: "https://github.com/aaddbda/variable-euler-sombor-unicyclic-lean"
+keywords:
+  - chemical graph theory
+  - variable Euler-Sombor index
+  - unicyclic chemical graphs
+  - phase transition
+  - Lean 4
+  - formal verification

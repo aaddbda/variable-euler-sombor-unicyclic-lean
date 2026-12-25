@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Phase Transitions of the Variable Euler--Sombor Index on
+Chemical Unicyclic Graphs with Prescribed Girth: Exact Radical Thresholds,
+Approach to $\lambda = -1$, and Lean~4 Verification}}
+
+\author{
+  Wangchaohong Ke\\
+  \small East China University of Science and Technology, Shanghai, China\\
+  \small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com} \quad|\quad
+  ORCID: \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}
+}
+
+\date{Preprint --- December 25, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For a real parameter $\lambda \in (-2, 2)$, the variable Euler--Sombor index of
+a simple graph $G$ is
+$\mathrm{EUS}_\lambda(G) = \sum_{uv \in E(G)} \sqrt{d_u^2 + d_v^2 + \lambda d_u d_v}$,
+which interpolates between the irregularity regime ($\lambda \to -2^+$), the
+Sombor index ($\lambda = 0$), and the classical Euler--Sombor index
+($\lambda = 1$). Earlier work on chemical trees ($\Delta \le 4$) revealed a
+single negative-parameter maximizer phase transition near $\lambda = -1.96383$.
+Here we investigate chemical unicyclic graphs $\mathcal{U}_{n,g}$ with
+prescribed girth~$g$. We first prove unconditionally in Lean~4.36.0 (against
+Mathlib~v4.36.0) three infinite grafted families of chemical unicyclic graphs:
+(i) for $g = 4$, $n = 12 + 3m$, an exact phase transition at
+$\lambda_c^{(1)} = (-85 + 8\sqrt{22})/28 \approx -1.69560$;
+(ii) for $g = 3$, $n = 11 + 3m$, an exact phase transition at
+$\lambda_c^{(2)} = (-66 + 6\sqrt{29})/23 \approx -1.46474$; and
+(iii) for $g = 4$, $n = 11 + 3m$, a strict flip bracket inside
+$(-1.0004, -1.0003)$, approaching $\lambda = -1$ within $4 \times 10^{-4}$.
+For all $m \ge 0$ and all $\lambda \ge 0$, the classical-regime member strictly
+dominates its negative-$\lambda$ competitor in all three families.
+Separately, an exact C++17 dynamic-programming scan across $285$ pairs
+$(n, g)$ with $5 \le n \le 35$ and $3 \le g \le 12$ ($56{,}430$ evaluations),
+re-verified at $60$-digit \texttt{mpmath} precision, detects $184$ maximizer
+flips---all strictly at $\lambda < 0$ and falling into five primitive
+degree-pair swaps---and zero minimizer flips on $(-2, 2)$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} variable Euler--Sombor index; chemical unicyclic
+graph; girth; phase transition; exact radical; Lean~4 formal verification.
+
+\noindent\textbf{MSC 2020:} 05C09, 05C92, 05C35, 68V20.
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite connected simple graph on $n = |V|$ vertices, and
+write $d_u$ for the degree of vertex $u \in V$. A graph is \emph{chemical} if
+$\Delta(G) \le 4$, and \emph{unicyclic} if it is connected and $|E| = n$. Let
+$\mathcal{U}_{n,g}$ denote the class of all chemical unicyclic graphs on $n$
+vertices whose unique cycle has length (girth) $g \ge 3$.
+
+For any $\lambda > -2$, define the edge weight
+\[
+  w_\lambda(a, b) := \sqrt{a^2 + b^2 + \lambda ab}
+\]
+and the \emph{variable Euler--Sombor index}
+\[
+  \mathrm{EUS}_\lambda(G) := \sum_{uv \in E(G)} w_\lambda(d_u, d_v).
+\]
+This one-parameter family unifies several central degree-based topological
+descriptors: $\lambda = 0$ recovers the Sombor index, $\lambda = 1$ yields the
+classical Euler--Sombor index~\cite{KhanraDas2025}, $\lambda = 2$ gives the
+edge-degree-sum index, and the singular limit $\lambda \to -2^+$ approaches the
+Albertson irregularity index $\sum_{uv \in E} |d_u - d_v|$.
+
+Recent literature has extensively studied the classical case $\lambda = 1$ for
+trees, unicyclic, and bicyclic graphs: Khanra and Das~\cite{KhanraDas2025}
+established foundational bounds, Ren, Cao, Wang, and
+Zhou~\cite{RenCaoWangZhou2025} treated trees, Su and Tang~\cite{SuTang2025}
+characterized extremal unicyclic and bicyclic graphs,
+Kizilirmak~\cite{Kizilirmak2025} treated fixed-diameter unicyclic graphs, and
+Rather and Ali~\cite{RatherAli2026} posed Open Problem~26 on the variable
+extension. In our earlier tree study~\cite{KeVarEUSTree2026}, we showed that
+chemical trees ($\Delta \le 4$) undergo a single maximizer phase transition at
+$\lambda_c = (-459 + 24\sqrt{14})/188 \approx -1.96383$, only $0.036$ above the
+boundary $-2$.
+
+In this paper we show that introducing a single cycle of prescribed girth~$g$
+dramatically enriches the phase-transition landscape. Across chemical unicyclic
+graphs $\mathcal{U}_{n,g}$, multiple distinct degree-pair swap mechanisms
+emerge, pushing critical roots all the way up to $\lambda \approx -1.00035$. We
+maintain a strict separation between (a)~\emph{unconditional kernel-verified
+Lean~4 theorems} on three infinite grafted families (Sections~\ref{sec:defs}--\ref{sec:lean}),
+and (b)~\emph{empirical exact dynamic-programming (DP) evidence} across
+$5 \le n \le 35$, $3 \le g \le 12$ (Section~\ref{sec:dp}).
+
+\section{Definitions and Exact Algebraic Thresholds}\label{sec:defs}
+
+Define the three swap-difference functions for $\lambda \in \mathbb{R}$:
+\begin{align}
+  \Delta_1(\lambda) &:= 6\,w_\lambda(2,4) - 2\,w_\lambda(1,4) - 4\,w_\lambda(4,4),
+    \label{eq:d1}\\
+  \Delta_2(\lambda) &:= 4\,w_\lambda(2,4) - w_\lambda(1,4) - 3\,w_\lambda(3,4),
+    \label{eq:d2}\\
+  \Delta_3(\lambda) &:= 4\,w_\lambda(2,4) - w_\lambda(1,3) - 2\,w_\lambda(3,4)
+    - w_\lambda(4,4). \label{eq:d3}
+\end{align}
+Note that $\Delta_1 = 2\,\widetilde{\Delta}_1$ where
+$\widetilde{\Delta}_1(\lambda) = 3w_\lambda(2,4) - w_\lambda(1,4) - 2w_\lambda(4,4)$.
+Define the exact quadratic roots
+\begin{equation}\label{eq:roots}
+  \lambda_c^{(1)} := \frac{-85 + 8\sqrt{22}}{28} \approx -1.6955954972,
+  \qquad
+  \lambda_c^{(2)} := \frac{-66 + 6\sqrt{29}}{23} \approx -1.4647396155.
+\end{equation}
+
+\begin{lemma}[Exact Sign Classification]\label{lem:signs}
+For every real $\lambda > -2$:
+\begin{enumerate}
+  \item $\Delta_1(\lambda) > 0 \iff \lambda < \lambda_c^{(1)}$,
+    $\Delta_1(\lambda) = 0 \iff \lambda = \lambda_c^{(1)}$, and
+    $\Delta_1(\lambda) < 0 \iff \lambda > \lambda_c^{(1)}$.
+  \item $\Delta_2(\lambda) > 0 \iff \lambda < \lambda_c^{(2)}$,
+    $\Delta_2(\lambda) = 0 \iff \lambda = \lambda_c^{(2)}$, and
+    $\Delta_2(\lambda) < 0 \iff \lambda > \lambda_c^{(2)}$.
+\end{enumerate}
+Moreover, $-1.70 < \lambda_c^{(1)} < -1.69$ and $-1.47 < \lambda_c^{(2)} < -1.46$.
+\end{lemma}
+
+\begin{proof}
+For $\lambda > -2$, the quantities $20 + 8\lambda$, $17 + 4\lambda$,
+$25 + 12\lambda$, and $32 + 16\lambda$ are all strictly positive, as are
+$35 + 4\lambda$ and $39 + 8\lambda$.
+
+For~(1), squaring both positive sides of
+$3\sqrt{20 + 8\lambda}$ versus $\sqrt{17 + 4\lambda} + 2\sqrt{32 + 16\lambda}$
+gives the difference
+\[
+  (35 + 4\lambda) - 4\sqrt{(17 + 4\lambda)(32 + 16\lambda)}.
+\]
+Squaring once more yields
+\[
+  (35 + 4\lambda)^2 - 16(17 + 4\lambda)(32 + 16\lambda)
+  = -1008(\lambda - \lambda_c^{(1)})(\lambda - \lambda_c^{(1)\prime}),
+\]
+where $\lambda_c^{(1)\prime} = (-85 - 8\sqrt{22})/28 < -4 < -2 < \lambda$.
+Hence $\lambda - \lambda_c^{(1)\prime} > 0$, so the sign of $\Delta_1(\lambda)$
+is opposite to that of $\lambda - \lambda_c^{(1)}$.
+
+For~(2), the analogous double squaring gives
+\[
+  (4\sqrt{20 + 8\lambda})^2 - (\sqrt{17 + 4\lambda} + 3\sqrt{25 + 12\lambda})^2
+  = 2\bigl((39 + 8\lambda) - 3\sqrt{(17 + 4\lambda)(25 + 12\lambda)}\bigr),
+\]
+and
+\[
+  (39 + 8\lambda)^2 - 9(17 + 4\lambda)(25 + 12\lambda)
+  = -368(\lambda - \lambda_c^{(2)})(\lambda - \lambda_c^{(2)\prime}),
+\]
+with $\lambda_c^{(2)\prime} = (-66 - 6\sqrt{29})/23 < -4 < -2 < \lambda$.
+The numerical enclosures follow from $4 < \sqrt{22} < 5$ (refined to
+$4.69 < \sqrt{22} < 4.70$) and $5 < \sqrt{29} < 6$ (refined to
+$5.38 < \sqrt{29} < 5.39$).
+\end{proof}
+
+\begin{lemma}[Rational Flip Bracket for $\Delta_3$]\label{lem:bracket}
+The function $\Delta_3(\lambda)$ satisfies
+\[
+  \Delta_3\!\left(-\frac{10004}{10000}\right) > 0, \qquad
+  \Delta_3\!\left(-\frac{10003}{10000}\right) < 0, \qquad
+  \Delta_3(-1) < 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Each claim follows from verified five-decimal rational square-root enclosures.
+At $\lambda = -10004/10000$, we have $\sqrt{11.9968} > 3.46363$,
+$\sqrt{6.9988} < 2.64553$, $\sqrt{12.9952} < 3.60489$, and
+$\sqrt{15.9936} < 3.99920$, giving
+$\Delta_3 > 4(3.46363) - 2.64553 - 2(3.60489) - 3.99920 = 10^{-5} > 0$.
+At $\lambda = -10003/10000$, the reversed bounds
+$\sqrt{11.9976} < 3.46376$, $\sqrt{6.9991} > 2.64558$,
+$\sqrt{12.9964} > 3.60505$, and $\sqrt{15.9952} > 3.99939$ give $\Delta_3 < 0$.
+At $\lambda = -1$, $\sqrt{12} < 3.46411$, $\sqrt{7} > 2.64575$,
+$\sqrt{13} > 3.60555$, and $\sqrt{16} = 4$ give $\Delta_3 < 0$.
+\end{proof}
+
+\section{Three Infinite Grafted Chemical Unicyclic Families}
+
+To lift finite extremal-pair witnesses to infinite families in
+$\mathcal{U}_{n,g}$, we apply a uniform \emph{star-chain grafting} operator.
+Given a base chemical unicyclic graph $G_0$ on $n_0$ vertices whose anchor
+vertex $a = n_0 - 1$ is a leaf adjacent to a degree-$4$ vertex, and any integer
+$m \ge 0$, define $G_m$ on $n_0 + 3m$ vertices by iteratively attaching $m$
+triples of vertices: for each $i = 0, \dots, m - 1$, the anchor
+$a_i := n_0 - 1 + 3i$ receives three new neighbors $n_0 + 3i$, $n_0 + 3i + 1$,
+and $n_0 + 3i + 2$, with $a_{i+1} := n_0 + 3i + 2$ serving as the next anchor.
+
+\begin{lemma}[Grafting Invariance]\label{lem:graft}
+For every $m \ge 0$, $G_m$ is a connected chemical graph with $|E(G_m)| = n_0 + 3m$
+and the exact same girth as $G_0$ (in particular, $G_m$ is triangle-free iff
+$G_0$ is triangle-free). Moreover, for every $\lambda \in \mathbb{R}$,
+\[
+  \mathrm{EUS}_\lambda(G_m)
+  = \mathrm{EUS}_\lambda(G_0) + m\bigl(2w_\lambda(1,4) + w_\lambda(4,4)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Each step adds $3$ vertices and $3$ edges, turning the current leaf anchor
+$a_i$ into a degree-$4$ vertex and creating two new leaves plus one new leaf
+anchor $a_{i+1}$. Thus connectivity, $\Delta \le 4$, $|E| = |V|$, and girth
+are preserved. For $m \ge 1$, the unique base edge incident to $a_0$ shifts
+from type $(1,4)$ to $(4,4)$, while the $3m$ tail edges contribute
+$2m$ edges of type $(1,4)$, $m - 1$ edges of type $(4,4)$, and $1$ final
+edge of type $(1,4)$. Summing yields the exact increment
+$m(2w_\lambda(1,4) + w_\lambda(4,4))$.
+\end{proof}
+
+We apply Lemma~\ref{lem:graft} to three explicit pairs of base chemical
+unicyclic graphs (all with anchor vertex $n_0 - 1$ of degree~$1$ adjacent to a
+degree-$4$ vertex):
+
+\begin{itemize}\raggedright
+  \item \textbf{Family~1 ($g = 4$, $n = 12 + 3m$):}
+    $U_{1,4}$ ($8(1,4) + 4(4,4)$, edges
+    $(0,1),(1,2),(2,3),(3,0),(0,4),(0,5),(1,6),(1,7),(2,8),(2,9),(3,10),(3,11)$)
+    versus $U_{\lambda,4}$ ($6(1,4) + 6(2,4)$, edges
+    $(0,2),(2,1),(1,3),(3,0),(0,4),(4,5),(0,6),(1,7),(1,8),(5,9),(5,10),(5,11)$).
+  \item \textbf{Family~2 ($g = 3$, $n = 11 + 3m$):}
+    $U_{1,3}$ ($7(1,4) + 3(3,4) + (4,4)$, edges
+    $(0,1),(1,2),(2,0),(2,3),(0,4),(0,5),(1,6),(1,7),(3,8),(3,9),(3,10)$)
+    versus $U_{\lambda,3}$ ($6(1,4) + 4(2,4) + (4,4)$, edges
+    $(0,1),(1,2),(2,0),(0,3),(3,4),(0,5),(1,6),(1,7),(4,8),(4,9),(4,10)$).
+  \item \textbf{Family~3 ($g = 4$, $n = 11 + 3m$):}
+    $U_{1,4}^{\star}$ ($(1,3) + 6(1,4) + 2(3,4) + 2(4,4)$, edges
+    $(0,1),(1,2),(2,3),(3,0),(3,4),(0,5),(0,6),(1,7),(1,8),(2,9),(2,10)$)
+    versus $U_{\lambda,4}^{\star}$ ($6(1,4) + 4(2,4) + (4,4)$, edges
+    $(0,1),(1,2),(2,3),(3,0),(0,4),(0,5),(2,6),(2,7),(4,8),(4,9),(4,10)$).
+\end{itemize}
+
+\begin{theorem}[Main Formal Theorems]\label{thm:main}
+For every integer $m \ge 0$, all six graphs are valid chemical unicyclic
+graphs of the stated girths:
+$U_{1,4}(m), U_{\lambda,4}(m) \in \mathcal{U}_{12+3m,4}$;
+$U_{1,3}(m), U_{\lambda,3}(m) \in \mathcal{U}_{11+3m,3}$; and
+$U_{1,4}^{\star}(m), U_{\lambda,4}^{\star}(m) \in \mathcal{U}_{11+3m,4}$.
+Moreover:
+\begin{enumerate}
+  \item For all $\lambda > -2$,
+    $\mathrm{EUS}_\lambda(U_{\lambda,4}(m)) - \mathrm{EUS}_\lambda(U_{1,4}(m)) = \Delta_1(\lambda)$,
+    switching sign strictly at $\lambda_c^{(1)} = (-85 + 8\sqrt{22})/28$.
+  \item For all $\lambda > -2$,
+    $\mathrm{EUS}_\lambda(U_{\lambda,3}(m)) - \mathrm{EUS}_\lambda(U_{1,3}(m)) = \Delta_2(\lambda)$,
+    switching sign strictly at $\lambda_c^{(2)} = (-66 + 6\sqrt{29})/23$.
+  \item For all $\lambda \in \mathbb{R}$,
+    $\mathrm{EUS}_\lambda(U_{\lambda,4}^{\star}(m)) - \mathrm{EUS}_\lambda(U_{1,4}^{\star}(m)) = \Delta_3(\lambda)$,
+    with $\mathrm{EUS}_{-1.0004}(U_{\lambda,4}^{\star}(m)) > \mathrm{EUS}_{-1.0004}(U_{1,4}^{\star}(m))$
+    and $\mathrm{EUS}_{-1.0003}(U_{\lambda,4}^{\star}(m)) < \mathrm{EUS}_{-1.0003}(U_{1,4}^{\star}(m))$.
+  \item \emph{(Positive half-line stability.)} For every $\lambda \ge 0$
+    (including Sombor $\lambda = 0$ and Euler--Sombor $\lambda = 1$), the
+    classical-regime member strictly beats its competitor in all three families.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from Lemmas~\ref{lem:signs}, \ref{lem:bracket}, and~\ref{lem:graft},
+together with edge-list degree evaluations on the six base graphs. Note that
+$\Delta_3(\lambda) < 0$ for all $\lambda \ge 0$ follows directly from
+$w_\lambda(2,4) = \sqrt{20 + 8\lambda}$, $w_\lambda(1,3) = \sqrt{10 + 3\lambda}$,
+$w_\lambda(3,4) = \sqrt{25 + 12\lambda}$, and $w_\lambda(4,4) = 4\sqrt{2 + \lambda}$
+(proved unconditionally in \texttt{UnicyclicEUSFlip.lean}).
+\end{proof}
+
+\section{Empirical Exact DP Scan (\texorpdfstring{$5 \le n \le 35$, $3 \le g \le 12$}{5 <= n <= 35, 3 <= g <= 12})}\label{sec:dp}
+
+\begin{remark}[Scope Separation]
+The results in this section are \emph{exact computational observations} from a
+C++17 dynamic-programming solver and $60$-digit \texttt{mpmath} verification,
+not Lean~4 kernel theorems.
+\end{remark}
+
+We implemented an exact C++17 DP enumerating realizable edge-type multiplicity
+vectors for chemical unicyclic graphs $\mathcal{U}_{n,g}$ across
+$5 \le n \le 35$ and $3 \le g \le 12$ ($285$ pairs $(n, g)$) over $99$
+parameter values $\lambda \in (-2, 2)$, totaling $56{,}430$ exact evaluations
+(JSON receipt SHA-256:
+\texttt{bd715fee54d6b61b\allowbreak 1192307eafd30f93\allowbreak f3e4a91bb8180a63\allowbreak 72f2083594ab91cc}).
+Key findings:
+\begin{itemize}
+  \item \textbf{Total maximizer flips:} $184$ flipping $(n, g)$ pairs across
+    $(-2, 0)$, and \textbf{$0$ flips for $\lambda \ge 0$}.
+  \item \textbf{Total minimizer flips:} \textbf{$0$ flips} anywhere on $(-2, 2)$.
+  \item \textbf{Complete decomposition:} all $184$ flipping pairs fall into
+    just five primitive degree-pair difference vectors (plus one $2\times$
+    multiple), summarized in Table~\ref{tab:dp}. Every single flip was
+    independently re-verified at $60$-digit \texttt{mpmath} precision
+    ($184/184$ pass; exact radical residuals $0.0$ for Family~1 and
+    $1.24 \times 10^{-60}$ for Family~2).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{All degree-pair swap vectors observed among $184$ MAX flips on
+  $5 \le n \le 35$, $3 \le g \le 12$, verified at $60$-digit \texttt{mpmath} precision.}
+\label{tab:dp}
+\small
+\begin{tabular}{rlrl}
+\toprule
+Count & Swap vector $(m_{13}, m_{14}, m_{22}, m_{24}, m_{34}, m_{44})$ & $\lambda_c$ (12 digits) & Formal status \\
+\midrule
+25 & $(-1,\; 0,\; 0,\; +4,\; -2,\; -1)$ & $-1.000350479302$ & Lean~4 (Family~3) \\
+45 & $(\; 0,\; -1,\; 0,\; +4,\; -3,\; 0)$ & $-1.464739615530$ & Lean~4 (Family~2) \\
+48 & $(\; 0,\; -2,\; 0,\; +6,\; 0,\; -4)$ & $-1.695595497193$ & Lean~4 (Family~1) \\
+51 & $(\; 0,\; -4,\; 0,\; +12,\; 0,\; -8)$ & $-1.695595497193$ & $2\times$ Family~1 \\
+ 5 & $(-1,\; 0,\; +1,\; +2,\; -2,\; 0)$ & $-1.912815039896$ & DP + \texttt{mpmath} \\
+10 & $(\; 0,\; -2,\; +1,\; +4,\; 0,\; -3)$ & $-1.944304074723$ & DP + \texttt{mpmath} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification in Lean~4}\label{sec:lean}
+
+The entire proof of Theorem~\ref{thm:main} is formalized in the standalone
+file \texttt{UnicyclicEUSFlip.lean} under Lean~4.36.0 and Mathlib~v4.36.0
+(zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero
+custom \texttt{axiom}, zero warnings, all lines $\le 100$ characters). All
+$64$ public declarations and lemmas are audited by \texttt{verify\_axioms.lean}
+via \texttt{\#print axioms}, confirming dependencies strictly within
+\texttt{[propext, Classical.choice, Quot.sound]} (or empty \texttt{[]}).
+Dual-job GitHub Actions CI (\texttt{.github/workflows/lean\_ci.yml}) runs both
+checksum/\texttt{mpmath} verification and full Lean~4 compilation on every push.
+
+\section*{Data and Code Availability}
+
+All standalone Lean~4.36.0 files, C++17 DP source code, $60$-digit
+\texttt{mpmath} verifier, JSON receipts, and SHA-256 manifests are archived at:
+\begin{center}
+\small\url{https://github.com/aaddbda/variable-euler-sombor-unicyclic-lean}
+\end{center}
+(archival Zenodo DOI placeholder: \texttt{10.5281/zenodo.PENDING}).
+
+\section*{Funding, Conflict of Interest, and AI Assistance Statement}
+
+This work received no external funding. The author declares no competing
+interests. AI coding and proof-engineering assistants were used to help draft
+the DP code, Lean~4 formalization, and LaTeX manuscript; every formal theorem
+was independently verified by the Lean~4.36.0 kernel, and every empirical flip
+was independently verified at $60$-digit \texttt{mpmath} precision.
+
+\FloatBarrier
+
+\begin{thebibliography}{9}
+
+\bibitem{KhanraDas2025}
+B.~Khanra and S.~Das,
+\emph{Euler--Sombor index of trees, unicyclic and chemical graphs},
+MATCH Commun.\ Math.\ Comput.\ Chem.\ \textbf{94} (2025), 525--548.
+
+\bibitem{RenCaoWangZhou2025}
+X.~Ren, G.~Cao, F.~Wang, and M.~Zhou,
+\emph{The Euler--Sombor index of trees},
+MATCH Commun.\ Math.\ Comput.\ Chem.\ \textbf{94} (2025), 739--760.
+
+\bibitem{SuTang2025}
+Z.~Su and Z.~Tang,
+\emph{Extremal unicyclic and bicyclic graphs of the Euler Sombor index},
+AIMS Mathematics \textbf{10}(3) (2025), 6338--6354.
+
+\bibitem{Kizilirmak2025}
+G.~O.~Kizilirmak,
+\emph{Extremal Euler Sombor index of unicyclic graphs with fixed diameter},
+MATCH Commun.\ Math.\ Comput.\ Chem.\ \textbf{94}(3) (2025), 725--738.
+
+\bibitem{RatherAli2026}
+B.~A.~Rather and A.~Ali,
+\emph{Open Problem~26: Extremality of the variable Euler--Sombor index},
+MATCH Commun.\ Math.\ Comput.\ Chem.\ \textbf{97} (2026), to appear.
+
+\bibitem{KeVarEUSTree2026}
+W.~Ke,
+\emph{Negative-parameter phase transition and positive half-line stability of
+the variable Euler--Sombor index on chemical trees},
+Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.25622462}
+
+\end{thebibliography}
+
+\end{document}

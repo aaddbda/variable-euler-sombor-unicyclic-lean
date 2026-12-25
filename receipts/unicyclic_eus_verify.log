@@ -1,0 +1,24 @@
+Variable Euler-Sombor Unicyclic Chemical Graphs — 60-digit mpmath Verification
+Input: release_chem_index/receipts/unicyclic_eus_dp_results.json
+SHA256: bd715fee54d6b61b1192307eafd30f93f3e4a91bb8180a6372f2083594ab91cc
+maxN=35, maxG=12, lambdas=99, ng_pairs=285, total_evals=56430
+MAX flips=184 (lam>=0: 0), MIN flips=0 (lam>=0: 0)
+------------------------------------------------------------------------------------------------
+EXACT RADICAL #1 (g=4, n=12+3m): lam_c^(1) = (-85 + 8*sqrt(22))/28 = -1.695595497193305841552677110415866776975
+  residual = 0.0
+EXACT RADICAL #2 (g=3, n=11+3m): lam_c^(2) = (-66 + 6*sqrt(29))/23 = -1.46473961553012938315198856742426185488
+  residual = 1.244603056e-60
+HIGHEST ROOT #3  (g=4, n=11+3m): lam_c^(3) = -1.000350479302219611111638497022507312126
+  Delta(-1.0004) = 6.32263133497e-5
+  Delta(-1.0003) = -6.44474026679e-5
+  Delta(-1)      = -0.000447401441551
+------------------------------------------------------------------------------------------------
+Verified 184/184 flipping (n, g) pairs at 60-digit mpmath precision.
+Unique delta vectors and 40-digit critical roots:
+  x25  lam_c=-1.00035047930221961111163849702  delta={'m13': -1, 'm24': 4, 'm34': -2, 'm44': -1}
+  x45  lam_c=-1.46473961553012938315198856742  delta={'m14': -1, 'm24': 4, 'm34': -3}
+  x48  lam_c=-1.69559549719330584155267711042  delta={'m14': -2, 'm24': 6, 'm44': -4}
+  x51  lam_c=-1.69559549719330584155267711042  delta={'m14': -4, 'm24': 12, 'm44': -8}
+  x 5  lam_c=-1.91281503989642969271129810526  delta={'m13': -1, 'm22': 1, 'm24': 2, 'm34': -2}
+  x10  lam_c=-1.94430407472279847745780013384  delta={'m14': -2, 'm22': 1, 'm24': 4, 'm44': -3}
+ZERO flips for lambda >= 0; ZERO flips for MIN on (-2, 2).

@@ -1,0 +1,64 @@
+'UnicyclicEUSFlip.eusEdgeWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.eusEdgeWeight_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.varEUSIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.TriangleFree' does not depend on any axioms
+'UnicyclicEUSFlip.IsChemUnicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.lambdaCritG4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.lambdaCritG3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.lambdaCritG4_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.lambdaCritG3_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.deltaG4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.deltaG3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.deltaG4n11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.deltaG4n11_flip_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.eus_unicyclic_swaps_neg_on_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.adjListBool' does not depend on any axioms
+'UnicyclicEUSFlip.tailAdjProp' does not depend on any axioms
+'UnicyclicEUSFlip.dec_tailAdjProp' does not depend on any axioms
+'UnicyclicEUSFlip.uniFamAdj' does not depend on any axioms
+'UnicyclicEUSFlip.dec_uniFamAdj' does not depend on any axioms
+'UnicyclicEUSFlip.buildUniGraph' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.decRel_buildUniGraph' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.edgesU1G4' does not depend on any axioms
+'UnicyclicEUSFlip.edgesULamG4' does not depend on any axioms
+'UnicyclicEUSFlip.edgesU1G3' does not depend on any axioms
+'UnicyclicEUSFlip.edgesULamG3' does not depend on any axioms
+'UnicyclicEUSFlip.edgesU1G4n11' does not depend on any axioms
+'UnicyclicEUSFlip.edgesULamG4n11' does not depend on any axioms
+'UnicyclicEUSFlip.hirr_U1G4' does not depend on any axioms
+'UnicyclicEUSFlip.hirr_ULamG4' does not depend on any axioms
+'UnicyclicEUSFlip.hirr_U1G3' does not depend on any axioms
+'UnicyclicEUSFlip.hirr_ULamG3' does not depend on any axioms
+'UnicyclicEUSFlip.hirr_U1G4n11' does not depend on any axioms
+'UnicyclicEUSFlip.hirr_ULamG4n11' does not depend on any axioms
+'UnicyclicEUSFlip.u1G4Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.uLamG4Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.u1G3Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.uLamG3Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.u1G4n11Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.uLamG4n11Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.decRel_u1G4Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.decRel_uLamG4Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.decRel_u1G3Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.decRel_uLamG3Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.decRel_u1G4n11Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.decRel_uLamG4n11Fam' depends on axioms: [propext, Quot.sound]
+'UnicyclicEUSFlip.u1G4Fam_isChemUnicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.uLamG4Fam_isChemUnicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.u1G3Fam_isChemUnicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.uLamG3Fam_isChemUnicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.u1G4n11Fam_isChemUnicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.uLamG4n11Fam_isChemUnicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.u1G4Fam_girth4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.uLamG4Fam_girth4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.u1G4n11Fam_girth4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.uLamG4n11Fam_girth4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.u1G3Fam_has_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.uLamG3Fam_has_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.varEUSIndex_g4Fam_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.varEUSIndex_g3Fam_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.varEUSIndex_g4n11Fam_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.unicyclic_g4Fam_exact_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.unicyclic_g3Fam_exact_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.unicyclic_g4n11Fam_flip_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnicyclicEUSFlip.unicyclic_all_three_stable_on_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
